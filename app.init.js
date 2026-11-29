@@ -39,7 +39,7 @@ document.addEventListener('keydown', e => {
   const ctx=canvas.getContext('2d');
   let W,H,pts;
   function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
-  function init(){pts=Array.from({length:55},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,r:Math.random()*1.6+.4,o:Math.random()*.32+.07}));}
+  function init(){pts=Array.from({length:(window.innerWidth<768?26:55)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,r:Math.random()*1.6+.4,o:Math.random()*.32+.07}));}
   function draw(){
     ctx.clearRect(0,0,W,H);
     const theme=document.documentElement.getAttribute('data-theme');
@@ -74,6 +74,7 @@ const yilEl=document.getElementById('set-yil');
 if(ayEl) ayEl.value=now.getMonth()+1;
 if(yilEl) yilEl.value=now.getFullYear();
 updateClock();
+updateSoundUI();
 updateStats();
 renderHolidayChips();
 renderPersonelList();

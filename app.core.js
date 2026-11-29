@@ -98,9 +98,11 @@ const DAY_TR_ABB = ['PAZ','PZT','SAL','ÇAR','PER','CUM','CMT'];
 /* ── SOUND ENGINE ────────────────────────────────────────── */
 let audioCtx = null;
 let soundEnabled = true;
+try { soundEnabled = localStorage.getItem('emv_sound') !== 'off'; } catch(e){}
 
 function getAudioCtx() {
   if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume().catch(()=>{});   // mobil tarayıcılar için
   return audioCtx;
 }
 
@@ -118,6 +120,23 @@ function playTone(freq, type='sine', dur=0.18, vol=0.18, delay=0) {
     gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
     osc.start(t); osc.stop(t + dur + 0.05);
   } catch(e){}
+}
+
+/* ── SES AÇ / KAPAT (tercih hatırlanır) ── */
+function updateSoundUI() {
+  const on = soundEnabled;
+  const ic = document.getElementById('soundIcon');
+  const b  = document.getElementById('soundToggleBtn');
+  const d  = document.getElementById('drawerSoundBtn');
+  if (ic) ic.textContent = on ? '🔊' : '🔇';
+  if (b)  { b.title = on ? 'Sesi Kapat' : 'Sesi Aç'; b.setAttribute('aria-pressed', String(!on)); b.classList.toggle('is-muted', !on); }
+  if (d)  d.textContent = on ? '🔊 Sesi Kapat' : '🔇 Sesi Aç';
+}
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  try { localStorage.setItem('emv_sound', soundEnabled ? 'on' : 'off'); } catch(e){}
+  updateSoundUI();
+  if (soundEnabled) Sounds.toggle();
 }
 
 const Sounds = {
@@ -148,7 +167,7 @@ function notify(msg, type='info', duration=3800) {
     <div class="notif-icon">${NOTIF_ICONS[type]||'ℹ️'}</div>
     <div class="notif-body">
       <div class="notif-title">${NOTIF_TITLES[type]||type}</div>
-      <div class="notif-msg">${msg}</div>
+      <div class="notif-msg">${String(msg).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>
     </div>
     <button class="notif-close" onclick="dismissNotif('${id}')" aria-label="Kapat">✕</button>
     <div class="notif-progress" style="animation-duration:${duration}ms"></div>`;

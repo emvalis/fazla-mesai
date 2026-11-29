@@ -1,0 +1,189 @@
+/* ══════════════════════════════════════════════════════════
+   Emvalis — mobile.css
+   1) Sade, animasyonlu açılış ekranı (Başla butonu)
+   2) Ses butonu
+   3) Mobil uyum düzeltmeleri (taşan / sığmayan alanlar)
+   ══════════════════════════════════════════════════════════ */
+
+/* ── GENEL GÜVENLİK ───────────────────────────────────── */
+html,body{max-width:100%;overflow-x:hidden}
+img,svg,video,canvas{max-width:100%}
+.app-header{padding-top:env(safe-area-inset-top,0)}
+.app-main{padding-bottom:calc(5rem + env(safe-area-inset-bottom,0))}
+.filter-chk{display:inline-flex;align-items:center;gap:.5rem;font-size:.86rem;color:var(--text-muted);cursor:pointer}
+.filter-chk input{width:17px;height:17px;accent-color:var(--gold)}
+
+/* ── SES BUTONU ───────────────────────────────────────── */
+.sound-toggle:hover{transform:none}
+.sound-toggle.is-muted{opacity:.7;border-style:dashed}
+
+/* ── AÇILIŞ EKRANI ────────────────────────────────────── */
+#sec-dashboard.active{display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 76px - 4rem);min-height:calc(100dvh - 76px - 4rem)}
+.home-hero{position:relative;width:100%;max-width:860px;padding:3rem 1rem 3.5rem;text-align:center;isolation:isolate}
+.home-hero::after{display:none}
+
+/* yumuşak dönen ışık halkaları */
+.hero-orb{position:absolute;left:50%;top:50%;width:min(560px,92vw);aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;pointer-events:none}
+.hero-orb span{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(212,168,64,.22)}
+.hero-orb span:nth-child(1){animation:orbSpin 38s linear infinite;border-style:dashed}
+.hero-orb span:nth-child(2){inset:12%;animation:orbSpin 26s linear infinite reverse;border-color:rgba(212,168,64,.16)}
+.hero-orb span:nth-child(3){inset:26%;border:none;background:radial-gradient(circle,rgba(212,168,64,.16),transparent 68%);animation:orbBreath 6s ease-in-out infinite}
+@keyframes orbSpin{to{transform:rotate(360deg)}}
+@keyframes orbBreath{0%,100%{transform:scale(.9);opacity:.6}50%{transform:scale(1.12);opacity:1}}
+
+.home-hero .title-line{font-size:clamp(1.9rem,6.2vw,4rem)}
+.home-hero .title-accent{font-size:clamp(1.15rem,3.6vw,2.4rem);background:linear-gradient(100deg,var(--gold-bright),#fff3c4 45%,var(--gold-bright));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;animation:titleReveal .7s .3s cubic-bezier(.23,1,.32,1) both,goldSweep 10s 1.2s ease-in-out infinite}
+[data-theme="light"] .home-hero .title-accent{background-image:linear-gradient(100deg,#7A5200,#C48A12 45%,#7A5200)}
+@keyframes goldSweep{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+.home-hero .hero-desc{max-width:560px}
+
+.hero-cta{margin-top:2.4rem;display:flex;flex-direction:column;align-items:center;gap:1rem;animation:titleReveal .7s .6s both}
+
+.btn-start{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.8rem;min-width:220px;padding:1.05rem 2.6rem;border:none;border-radius:99px;cursor:pointer;overflow:hidden;color:#080600;background:linear-gradient(135deg,var(--gold-dim),var(--gold-bright));font-family:var(--font-d);font-size:1.05rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;box-shadow:0 10px 34px rgba(212,168,64,.38),0 0 0 0 rgba(212,168,64,.5);transition:transform var(--transition),box-shadow var(--transition);animation:startPulse 6s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.btn-start:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 18px 48px rgba(212,168,64,.55)}
+.btn-start:active{transform:scale(.97)}
+.btn-start-arrow{display:inline-block;font-size:1.25rem;letter-spacing:0;transition:transform .35s cubic-bezier(.23,1,.32,1)}
+.btn-start:hover .btn-start-arrow{transform:translateX(7px)}
+.btn-start-shine{position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:btnShine 9s 2s ease-in-out infinite;pointer-events:none}
+@keyframes btnShine{0%{left:-70%}22%,100%{left:140%}}
+@keyframes startPulse{0%,100%{box-shadow:0 10px 34px rgba(212,168,64,.38),0 0 0 0 rgba(212,168,64,.45)}50%{box-shadow:0 10px 34px rgba(212,168,64,.38),0 0 0 12px rgba(212,168,64,0)}}
+
+
+/* ── TABLET / MOBİL ───────────────────────────────────── */
+@media(max-width:768px){
+  #sec-dashboard.active{min-height:calc(100dvh - 64px - 3rem)}
+  .home-hero{padding:2rem .5rem 2.5rem}
+  .btn-start{width:100%;max-width:320px;min-width:0;padding:1rem 1.5rem;font-size:.95rem;letter-spacing:.18em}
+
+  /* header: butonlar sığsın */
+  .header-inner{gap:.5rem}
+  .header-controls{gap:.35rem}
+  .theme-toggle{width:36px;height:36px}
+  .logo-zone{gap:.6rem;min-width:0}
+  .logo-brand{font-size:.9rem;letter-spacing:.08em}
+
+  /* sayfa başlığı + paneller */
+  .panel-title{font-size:.9rem;letter-spacing:.1em}
+  .panel-header{margin-bottom:1.2rem;gap:.8rem}
+  .panel-header>.ex-btn{width:100%;justify-content:center;margin-left:0!important}
+  .panel-header-actions{flex-direction:column;align-items:stretch;gap:.6rem}
+  .tab-switcher{width:100%}
+  .tab-switcher .tab-btn{flex:1;text-align:center}
+  .csv-actions{flex-wrap:wrap;width:100%}
+  .csv-actions .btn-icon{flex:1 1 calc(50% - .4rem);text-align:center;padding:.6rem .5rem}
+  .csv-actions .btn-icon:first-child{flex-basis:100%}
+
+  /* ipucu şeridi */
+  .tip-banner{align-items:flex-start;padding:.7rem .85rem}
+  .tip-banner p{font-size:.82rem}
+
+  /* kartlar */
+  .add-form-card,.personel-list-card,.settings-card{padding:1.15rem}
+  .personel-layout{gap:1rem}
+  .personel-item{gap:.6rem;padding:.75rem .8rem}
+  .item-name{white-space:normal;overflow-wrap:anywhere}
+  .item-meta{overflow-wrap:anywhere}
+
+  /* tatil satır: yıl + buton alt alta */
+  div.hol-quick{flex-wrap:wrap}
+  div.hol-quick select{flex:1 1 90px}
+  div.hol-quick .ex-btn{flex:2 1 160px}
+  .hol-list{max-height:320px}
+  .hol-sub{font-size:.64rem}
+
+  /* dağıtım ayar kartları + aksiyonlar */
+  .settings-grid{grid-template-columns:1fr}
+  .ex-actions{flex-direction:column}
+  .ex-actions .ex-btn{width:100%;justify-content:center;padding:.6rem}
+  .radio-card{padding:.75rem .9rem}
+  .toggle-label{font-size:.82rem}
+  .distribute-action{margin-top:1.8rem}
+  .btn-distribute{width:100%;justify-content:center;text-align:center;letter-spacing:.08em;font-size:.86rem;padding:.95rem 1rem}
+
+  /* rapor */
+  .rapor-actions{width:100%}
+  .rapor-actions .btn-excel{flex:1 1 calc(50% - .4rem);justify-content:center;padding:.65rem .5rem}
+  .summary-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
+  .chart-bar-name{width:78px}
+  .chart-bar-val{min-width:48px;font-size:.7rem}
+  .table-legend{gap:.45rem .9rem;padding:.7rem .8rem}
+  .tleg-item{font-size:.74rem}
+  .table-wrapper{-webkit-overflow-scrolling:touch;max-width:100%;max-height:75vh}
+  .mesai-table{font-size:.72rem}
+  .mesai-table th,.mesai-table td{padding:.3rem .4rem}
+  .table-empty{padding:1rem;text-align:center}
+  .filter-chk{width:100%}
+
+  /* modallar: tam genişlik, ekrana sığar, kaydırılır */
+  .modal-overlay{padding:.6rem;align-items:flex-end}
+  .modal-card,.modal-card.modal-wide,.modal-card.modal-video{width:100%!important;max-height:92dvh;max-height:92vh;display:flex;flex-direction:column;border-radius:var(--radius) var(--radius) 0 0}
+  .modal-card .modal-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:1.1rem}
+  .modal-header{padding:1rem 1.1rem}
+  .modal-title{font-size:.86rem;letter-spacing:.06em}
+  .modal-footer{padding:.85rem 1.1rem;flex-wrap:wrap}
+  .modal-footer .btn-secondary,.modal-footer .btn-primary{flex:1;justify-content:center}
+  .modal-footer .ex-footer-left{flex:1 1 100%;margin-right:0}
+  .modal-card.modal-video{border-radius:var(--radius)}
+  #leaveModal.open .modal-card.modal-wide,#holidayModal.open .modal-card.modal-wide{animation:none}
+
+  /* kişi bazlı ayarlar: tablo yerine kart görünümü */
+body .po-wrap{max-height:none;border:none;overflow:visible}
+body .po-table,body .po-table tbody,body .po-table tr,body .po-table td{display:block;width:100%}
+body .po-table thead{display:none}
+body .po-table tr{border:1px solid var(--border);border-radius:var(--radius-sm);padding:.7rem;margin-bottom:.7rem;background:var(--bg-input);position:relative}
+body .po-table td{border:none;padding:.3rem 0}
+body .po-table td:first-child{position:absolute;top:.7rem;right:.7rem;width:auto}
+body .po-table td:last-child{text-align:right}
+body .po-table input[type=number]{width:100%}
+body .po-table select{width:100%}
+body .po-days{flex-wrap:wrap;gap:4px}
+body .po-days button{width:36px;height:32px}
+body .po-tools input[type=search]{flex:1 1 100%}
+body .po-bulk .dp-field,body .po-bulk select,body .po-bulk input[type=number]{width:100%}
+
+  /* takvim seçici */
+body .dp-panel{padding:.65rem}
+body .dp-field{flex:1 1 calc(50% - .4rem)}
+body .dp-field input[type=date]{min-width:0;width:100%}
+body .dp-field input[type=number]{width:100%}
+body .dp-btn{flex:1 1 100%}
+body .dp-day{min-height:36px;font-size:.84rem}
+body .dp-nav{justify-content:space-between}
+body .ex-preset{padding:.65rem}
+body .ex-preset select{flex:1 1 100%}
+
+  /* algoritma penceresi tablosu */
+body .al-rules td{padding:.4rem .3rem;font-size:.8rem}
+body .al-rules td:last-child{white-space:normal}
+
+  /* yüzen buton + xlsx kartı + bildirim */
+  .fab{right:.75rem;bottom:calc(.75rem + env(safe-area-inset-bottom,0))}
+  .fab-menu{min-width:min(260px,calc(100vw - 1.5rem))}
+  .xlsx-tip{max-height:88dvh;max-height:88vh;overflow-y:auto}
+  .notif{padding:.85rem .9rem}
+}
+
+@media(max-width:420px){
+  .title-line{letter-spacing:.08em}
+  .title-accent{letter-spacing:.1em}
+  .hero-desc{font-size:.92rem}
+  .drawer-nav-btn{padding:.8rem .9rem}
+  .summary-stats{grid-template-columns:1fr 1fr}
+  .tab-btn{font-size:.72rem;padding:.5rem .4rem}
+  .dp-field{flex:1 1 100%}
+}
+
+/* hareket azaltma tercihi */
+@media(prefers-reduced-motion:reduce){
+  .hero-orb span,.btn-start,.btn-start-shine,.home-hero .title-accent{animation:none!important}
+}
+
+/* açık temada Başla butonu: koyu altın zemin + açık yazı */
+[data-theme="light"] .btn-start{color:#fffaf0;background:linear-gradient(135deg,#8A6000,#C48A12);box-shadow:0 10px 30px rgba(154,107,0,.35),0 0 0 0 rgba(154,107,0,.4)}
+[data-theme="light"] .btn-start:hover{box-shadow:0 16px 42px rgba(154,107,0,.5)}
+
+/* ── Tema geçişi: tıklanan noktadan yayılan daire ── */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}
+::view-transition-new(root){z-index:2}
+.theme-vt *,.theme-vt *::before,.theme-vt *::after{transition:none!important}

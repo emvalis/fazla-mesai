@@ -111,11 +111,16 @@ function importCSV(event) {
   if (!file) return;
   const reader = new FileReader();
   reader.onload = e => {
-    const lines = e.target.result.split(/\r?\n/).filter(l=>l.trim());
+    const text = String(e.target.result).replace(/^\uFEFF/,'');
+    const lines = text.split(/\r?\n/).filter(l=>l.trim());
+    const delim = (lines[0]||'').split(';').length > (lines[0]||'').split(',').length ? ';' : ',';
+    const splitLine = l => { const out=[]; let cur='', q=false;
+      for (const ch of l) { if (ch==='"') q=!q; else if (ch===delim && !q) { out.push(cur); cur=''; } else cur+=ch; }
+      out.push(cur); return out.map(s=>s.trim()); };
     let added=0, skipped=0;
     lines.forEach((line,idx) => {
       if (idx===0 && line.toLowerCase().includes('sicil')) return; // header
-      const parts = line.split(',').map(p=>p.trim().replace(/^"|"$/g,''));
+      const parts = splitLine(line);
       if (parts.length<2) return;
       const [sicil,ad,unvan=''] = parts;
       if (!sicil||!ad) return;
@@ -124,6 +129,7 @@ function importCSV(event) {
       added++;
     });
     saveState(); renderPersonelList(); updateStats();
+    if (typeof updatePersonelInfoBox === 'function') updatePersonelInfoBox();
     Sounds.success();
     notify(`CSV yüklendi: ${added} eklendi, ${skipped} atlandı.`, added>0?'success':'warning');
     event.target.value='';
@@ -136,7 +142,7 @@ function exportPersonelCSV() {
   if (!grp.people.length) { notify('Dışa aktarılacak personel yok.','warning'); return; }
   const rows = [['Sicil','AdSoyad','Unvan']];
   grp.people.forEach(p => rows.push([p.sicil, p.ad, p.unvan||'']));
-  const csv = '\uFEFF' + rows.map(r=>r.map(c=>`"${c}"`).join(',')).join('\r\n');
+  const csv = '\uFEFF' + rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\r\n');
   downloadFile(csv, `personel_${activePersonelGroup}.csv`, 'text/csv;charset=utf-8');
   Sounds.excel();
   notify('CSV indirildi.','success');
@@ -146,8 +152,9 @@ function downloadFile(content, name, type) {
   const blob = new Blob([content], { type });
   const url  = URL.createObjectURL(blob);
   const a    = document.createElement('a');
-  a.href=url; a.download=name; a.click();
-  URL.revokeObjectURL(url);
+  a.href=url; a.download=name; a.style.display='none';
+  document.body.appendChild(a); a.click();
+  setTimeout(()=>{ a.remove(); URL.revokeObjectURL(url); }, 1500);
 }
 
 /* ── HOLIDAYS ────────────────────────────────────────────── */

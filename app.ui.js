@@ -21,7 +21,25 @@ function applyTheme(t) {
 }
 function toggleTheme() {
   Sounds.toggle();
-  applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+  const next = state.theme === 'dark' ? 'light' : 'dark';
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!document.startViewTransition || reduce) { applyTheme(next); return; }
+  // Dairesel geçiş: tema butonundan (sağ üst) tüm ekrana yayılır
+  const btn = document.getElementById('themeToggleBtn');
+  const r0 = btn && btn.getBoundingClientRect();
+  const x = r0 && r0.width ? r0.left + r0.width/2 : innerWidth - 30;
+  const y = r0 && r0.height ? r0.top + r0.height/2 : 30;
+  const rad = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  root.classList.add('theme-vt');
+  let vt;
+  try { vt = document.startViewTransition(() => applyTheme(next)); }
+  catch(e) { root.classList.remove('theme-vt'); applyTheme(next); return; }
+  vt.ready.then(() => root.animate(
+    { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${rad}px at ${x}px ${y}px)`] },
+    { duration: 700, easing: 'cubic-bezier(.65,0,.25,1)', pseudoElement: '::view-transition-new(root)' }
+  )).catch(() => {});
+  vt.finished.finally(() => root.classList.remove('theme-vt'));
 }
 
 /* ── CLOCK ───────────────────────────────────────────────── */

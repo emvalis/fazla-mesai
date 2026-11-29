@@ -2,7 +2,7 @@
 <html lang="tr" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script>
 (function(){try{var t=localStorage.getItem('emv');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}})();
 </script>
@@ -13,6 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="patch.css">
+<link rel="stylesheet" href="mobile.css">
 </head>
 <body>
 
@@ -45,6 +46,7 @@
     <button class="drawer-nav-btn" onclick="showSection('rapor');closeDrawer()"><span>◈</span> Rapor</button>
   </div>
   <div class="drawer-footer">
+    <button class="drawer-theme-btn" onclick="toggleSound()" id="drawerSoundBtn">🔊 Sesi Kapat</button>
     <button class="drawer-theme-btn" onclick="toggleTheme();closeDrawer()" id="drawerThemeBtn">☀️ Aydınlık Tema</button>
   </div>
 </nav>
@@ -90,6 +92,9 @@
       <a class="theme-toggle home-btn" href="https://emvalis.github.io/" title="Ana Sayfa" aria-label="Ana Sayfa">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5a.5.5 0 0 0 .5.5h4v-6h4v6h4a.5.5 0 0 0 .5-.5V10"/></svg>
       </a>
+      <button class="theme-toggle sound-toggle" id="soundToggleBtn" onclick="toggleSound()" aria-label="Sesi kapat/aç" aria-pressed="false" title="Sesi Kapat">
+        <span class="theme-icon" id="soundIcon">🔊</span>
+      </button>
       <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Tema değiştir" title="Tema Değiştir ">
         <span class="theme-icon" id="themeIcon">☀️</span>
       </button>
@@ -106,197 +111,21 @@
 
   <!-- ═══ DASHBOARD ═══ -->
   <section id="sec-dashboard" class="section active" aria-label="Ana Panel">
-    <div class="section-hero">
+    <div class="section-hero home-hero">
+      <div class="hero-orb" aria-hidden="true"><span></span><span></span><span></span></div>
       <h1 class="hero-title">
         <span class="title-line">Fazla Mesai</span>
         <span class="title-accent">Dağıtım Merkezi</span>
       </h1>
       <p class="hero-desc">Kadrolu ve sözleşmeli personelin aylık fazla mesai çizelgesini akıllı algoritmayla yönetin. Orijinal şablona birebir uygun XLSX çıktısı alın.</p>
-    </div>
-
-    <div class="stats-row" role="region" aria-label="İstatistikler">
-      <div class="stat-card" style="--delay:.08s"><div class="stat-icon" aria-hidden="true">⬡</div><div class="stat-value" id="stat-kad">0</div><div class="stat-label">Kadrolu Personel</div><div class="stat-bar"><div class="stat-bar-fill" id="sbar-kad"></div></div></div>
-      <div class="stat-card" style="--delay:.16s"><div class="stat-icon" aria-hidden="true">◈</div><div class="stat-value" id="stat-soz">0</div><div class="stat-label">Sözleşmeli Personel</div><div class="stat-bar"><div class="stat-bar-fill" id="sbar-soz"></div></div></div>
-      <div class="stat-card" style="--delay:.24s"><div class="stat-icon" aria-hidden="true">◉</div><div class="stat-value" id="stat-tatil">0</div><div class="stat-label">Resmi Tatil Günü</div><div class="stat-bar"><div class="stat-bar-fill" id="sbar-tatil"></div></div></div>
-      <div class="stat-card" style="--delay:.32s"><div class="stat-icon" aria-hidden="true">✦</div><div class="stat-value" id="stat-ay">—</div><div class="stat-label">Aktif Dönem</div><div class="stat-bar"><div class="stat-bar-fill" style="width:100%"></div></div></div>
-    </div>
-
-    <!-- VIDEO + HOW IT WORKS -->
-    <div class="demo-section">
-      <h2 class="panel-title">Nasıl Kullanılır?</h2>
-      <div class="demo-grid">
-        <!-- YouTube Embed -->
-        <div class="demo-video-card" id="demoVideoCard">
-          <div class="video-thumbnail" onclick="openVideoModal()" role="button" tabindex="0" aria-label="Demo videosunu izle" onkeydown="if(event.key==='Enter')openVideoModal()">
-            <div class="video-thumb-bg">
-              <img src="https://img.youtube.com/vi/B9VRvOKKwfs/maxresdefault.jpg" alt="Demo Video" class="thumb-img" onerror="this.style.display='none'">
-              <div class="video-overlay">
-                <div class="play-btn" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="white" width="48" height="48"><path d="M8 5v14l11-7z"/></svg>
-                </div>
-                <div class="video-label">Nasıl Kullanılır? </div>
-                <div class="video-sublabel">YouTube'da Açılır</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Animated Infographic -->
-        <div class="infographic-card">
-          <div class="infographic-steps">
-            <div class="infostep" style="--si:0">
-              <div class="infostep-num">01</div>
-              <div class="infostep-icon">◈</div>
-              <div class="infostep-text">
-                <strong>Personel Ekle</strong>
-                <span>Kadrolu veya sözleşmeli personelleri sicil, ad ve ünvanlarıyla kaydedin</span>
-              </div>
-              <div class="infostep-arrow" aria-hidden="true">→</div>
-            </div>
-            <div class="infostep" style="--si:1">
-              <div class="infostep-num">02</div>
-              <div class="infostep-icon">⊛</div>
-              <div class="infostep-text">
-                <strong>Tatil & İzin Tanımla</strong>
-                <span>Resmi tatilleri ve personel izin günlerini ayarlayın</span>
-              </div>
-              <div class="infostep-arrow" aria-hidden="true">→</div>
-            </div>
-            <div class="infostep" style="--si:2">
-              <div class="infostep-num">03</div>
-              <div class="infostep-icon">◉</div>
-              <div class="infostep-text">
-                <strong>Mesai Dağıt</strong>
-                <span>Hedef saat ve odak seçin, algoritma otomatik dağıtır</span>
-              </div>
-              <div class="infostep-arrow" aria-hidden="true">→</div>
-            </div>
-            <div class="infostep" style="--si:3">
-              <div class="infostep-num">04</div>
-              <div class="infostep-icon">⊟</div>
-              <div class="infostep-text">
-                <strong>XLSX İndir</strong>
-                <span>Orijinal şablona uygun, renkli Excel çizelgesini alın</span>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="hero-cta">
+        <button class="btn-start" onclick="showSection('personel')" aria-label="Başla">
+          <span class="btn-start-text">Başla</span>
+          <span class="btn-start-arrow" aria-hidden="true">→</span>
+          <span class="btn-start-shine" aria-hidden="true"></span>
+        </button>
       </div>
     </div>
-
-
-
-    
-
-    <!-- FEATURE SHOWCASE -->
-    <div class="feature-showcase">
-      <h2 class="panel-title">Özellikler</h2>
-      <div class="feature-grid">
-
-        <div class="feature-card" style="--fc:0">
-          <div class="feature-icon-wrap"><span class="feature-icon">🧮</span></div>
-          <div class="feature-body">
-            <div class="feature-title">Akıllı Dağıtım Algoritması</div>
-            <div class="feature-desc">Hedef saate göre, kurallara uyan rastgele plan üretir. Her seferinde farklı bir plan çıkar; günlere ve haftalara dengeli yayılır, herkes sırayla pay alır.</div>
-          </div>
-        </div>
-
-        <div class="feature-card" style="--fc:1">
-          <div class="feature-icon-wrap"><span class="feature-icon">⚙️</span></div>
-          <div class="feature-body">
-            <div class="feature-title">Kişi Bazlı Ayarlar</div>
-            <div class="feature-desc">Her personele özel hedef saat, “sadece hafta içi / sadece hafta sonu” gibi odak ve çalışamayacağı günler tanımlanır. Toplu uygulama desteklenir.</div>
-          </div>
-        </div>
-
-        <div class="feature-card" style="--fc:2">
-          <div class="feature-icon-wrap"><span class="feature-icon">🛡️</span></div>
-          <div class="feature-body">
-            <div class="feature-title">Çalışma Sınırlarına Uyum</div>
-            <div class="feature-desc">Günlük ve haftalık saat üst sınırları, üst üste mesai günü sınırı ve hafta sonunda tek gün kuralı otomatik uygulanır. Hedefe ulaşılamayan kişi raporda işaretlenir.</div>
-          </div>
-        </div>
-
-        <div class="feature-card" style="--fc:3">
-          <div class="feature-icon-wrap"><span class="feature-icon">🇹🇷</span></div>
-          <div class="feature-body">
-            <div class="feature-title">Hazır Resmî Tatil Listesi</div>
-            <div class="feature-desc">Sabit tatiller ile Ramazan ve Kurban bayramları tek tıkla eklenir. Takvimden elle tatil eklenip çıkarılabilir; tatiller dağıtımda otomatik atlanır.</div>
-          </div>
-        </div>
-
-        <div class="feature-card" style="--fc:4">
-          <div class="feature-icon-wrap"><span class="feature-icon">📅</span></div>
-          <div class="feature-body">
-            <div class="feature-title">Kolay İzin Girişi</div>
-            <div class="feature-desc">İzni tek tek yazmaya gerek yok: tarih aralığı seçin, gün sayısı girin, metin yapıştırın veya takvimde sürükleyin. Hafta sonu ve tatiller akıllıca hesaplanır.</div>
-          </div>
-        </div>
-
-        <div class="feature-card" style="--fc:5">
-          <div class="feature-icon-wrap"><span class="feature-icon">👥</span></div>
-          <div class="feature-body">
-            <div class="feature-title">Kadrolu & Sözleşmeli</div>
-            <div class="feature-desc">İki ayrı personel grubu; sicil, ad ve ünvan takibi. Her grup kendi ayarlarıyla ayrı dağıtılır.</div>
-          </div>
-        </div>
-
-        <div class="feature-card" style="--fc:6">
-          <div class="feature-icon-wrap"><span class="feature-icon">📊</span></div>
-          <div class="feature-body">
-            <div class="feature-title">XLSX Şablonu</div>
-            <div class="feature-desc">Orijinal Kurum şablonu birebir korunur. Giriş/çıkış saatleri, haftalık ve aylık toplamlar otomatik hesaplanıp Excel olarak indirilir (Ctrl+E).</div>
-          </div>
-        </div>
-
-        <div class="feature-card" style="--fc:7">
-          <div class="feature-icon-wrap"><span class="feature-icon">🔍</span></div>
-          <div class="feature-body">
-            <div class="feature-title">Rapor & Filtreleme</div>
-            <div class="feature-desc">Dağıtımdan sonra Rapor sekmesinde: kişi bazlı filtre, yalnızca fazla mesaili günler görünümü ve dağıtım özeti (ortalama, en çok/en az, mesaili gün sayısı, kişi bazlı bar grafik).</div>
-          </div>
-        </div>
-
-        <div class="feature-card" style="--fc:8">
-          <div class="feature-icon-wrap"><span class="feature-icon">📂</span></div>
-          <div class="feature-body">
-            <div class="feature-title">CSV İçe / Dışa Aktar</div>
-            <div class="feature-desc">Personel listesini CSV ile toplu yükleyin veya mevcut listeyi CSV olarak indirin.</div>
-          </div>
-        </div>
-
-        <div class="feature-card" style="--fc:9">
-          <div class="feature-icon-wrap"><span class="feature-icon">💾</span></div>
-          <div class="feature-body">
-            <div class="feature-title">Otomatik Kayıt & Gizlilik</div>
-            <div class="feature-desc">Tüm veriler yalnızca bu cihazdaki tarayıcıda saklanır, sunucuya gönderilmez. Sayfa kapatılsa bile personel, izin ve son plan korunur.</div>
-          </div>
-        </div>
-
-        <div class="feature-card" style="--fc:10">
-          <div class="feature-icon-wrap"><span class="feature-icon">🌗</span></div>
-          <div class="feature-body">
-            <div class="feature-title">Açık / Koyu Tema & Mobil Uyum</div>
-            <div class="feature-desc">Tema tercihiniz hatırlanır (Ctrl+T). Telefon ve tablette de rahat kullanılacak şekilde tasarlandı.</div>
-          </div>
-        </div>
-
-        <div class="feature-card" style="--fc:11">
-          <div class="feature-icon-wrap"><span class="feature-icon">💬</span></div>
-          <div class="feature-body">
-            <div class="feature-title">Yardım & Geri Bildirim</div>
-            <div class="feature-desc">Algoritmanın nasıl çalıştığı pencerede açıklanır; öneri, hata ve görüşlerinizi tek tıkla iletebilirsiniz.</div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-
-
-
-
-
   </section>
 
   <!-- ═══ PERSONEL ═══ -->
@@ -470,9 +299,8 @@
         <select id="filterPerson" class="field-select filter-select" onchange="applyFilter()">
           <option value="">Tüm Personel</option>
         </select>
-
+        <label class="filter-chk"><input type="checkbox" id="filterOtOnly" onchange="applyFilter()"> Yalnızca fazla mesaili olanlar</label>
       </div>
-
     </div>
 
     <div class="table-legend">
