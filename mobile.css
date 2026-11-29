@@ -187,3 +187,14 @@ body .al-rules td:last-child{white-space:normal}
 ::view-transition-old(root){z-index:1}
 ::view-transition-new(root){z-index:2}
 .theme-vt *,.theme-vt *::before,.theme-vt *::after{transition:none!important}
+
+/* ── Personel → Dağıtım geçiş butonu ── */
+.goto-dagitim{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:1.2rem;padding-top:1.1rem;border-top:1px dashed var(--border)}
+.goto-dagitim p{margin:0;flex:1 1 220px;font-size:.88rem;color:var(--text-muted);line-height:1.45}
+.personel-list:has(.empty-list)+.goto-dagitim{display:none}
+.btn-next{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:.8rem 1.6rem;border:none;border-radius:var(--radius-sm);cursor:pointer;color:#fff;font-family:var(--font-d);font-size:.84rem;font-weight:700;letter-spacing:.1em;background:linear-gradient(135deg,var(--emerald),var(--emerald-light));box-shadow:0 6px 20px rgba(13,122,98,.35);transition:transform var(--transition),box-shadow var(--transition);-webkit-tap-highlight-color:transparent}
+.btn-next:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(13,122,98,.5)}
+.btn-next:active{transform:scale(.97)}
+.btn-next-arrow{display:inline-block;transition:transform .3s cubic-bezier(.23,1,.32,1)}
+.btn-next:hover .btn-next-arrow{transform:translateX(5px)}
+@media(max-width:768px){.btn-next{width:100%}.goto-dagitim p{flex-basis:100%}}
